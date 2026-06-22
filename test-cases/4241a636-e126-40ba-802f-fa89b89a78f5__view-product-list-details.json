@@ -1,0 +1,71 @@
+{
+  "id": "view-product-list-details",
+  "testPlanId": "4241a636-e126-40ba-802f-fa89b89a78f5",
+  "requirementId": "b9b5589c-cc0f-416d-a372-c0b58409db33",
+  "suiteName": "Product Listing",
+  "case": {
+    "id": "view-product-list-details",
+    "title": "User views all products with name, price, description, and image",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "step1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to login page",
+        "value": "https://www.saucedemo.com/"
+      },
+      {
+        "id": "step2",
+        "action": "fill",
+        "targetDescription": "Enter username",
+        "locatorHint": "[data-test='username']",
+        "value": "standard_user"
+      },
+      {
+        "id": "step3",
+        "action": "fill",
+        "targetDescription": "Enter password",
+        "locatorHint": "[data-test='password']",
+        "value": "secret_sauce"
+      },
+      {
+        "id": "step4",
+        "action": "tap",
+        "targetDescription": "Click login button",
+        "locatorHint": "[data-test='login-button']"
+      },
+      {
+        "id": "step5",
+        "action": "assertVisible",
+        "targetDescription": "Verify product name is visible",
+        "locatorHint": ".inventory_item_name"
+      },
+      {
+        "id": "step6",
+        "action": "assertVisible",
+        "targetDescription": "Verify product price is visible",
+        "locatorHint": ".inventory_item_price"
+      },
+      {
+        "id": "step7",
+        "action": "assertVisible",
+        "targetDescription": "Verify product description is visible",
+        "locatorHint": ".inventory_item_desc"
+      },
+      {
+        "id": "step8",
+        "action": "assertVisible",
+        "targetDescription": "Verify product image is visible",
+        "locatorHint": ".inventory_item_img"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@regression"
+    ]
+  }
+}
